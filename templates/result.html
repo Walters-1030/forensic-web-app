@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📄 Analysis Result</h1>
+
+        <h2>{{ filename }}</h2>
+
+        <!-- MAIN METADATA -->
+        <div class="metadata-box">
+
+            {% for key, value in metadata.items() %}
+
+                <div class="meta-item">
+
+                    <span class="meta-key">
+                        {{ key }}
+                    </span>
+
+                    <span class="meta-value">
+                        {{ value }}
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- FLAGS -->
+        {% if flags %}
+
+        <div class="flags-box">
+
+            <h3>⚠ Flags Detected</h3>
+
+            <ul>
+                {% for flag in flags %}
+                    <li>{{ flag }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+        <!-- EXTRACTED IMAGES -->
+        {% if images %}
+
+        <div class="images-section">
+
+            <h2>🖼 Extracted Images</h2>
+
+            <div class="image-grid">
+
+                {% for image in images %}
+
+                <div class="image-card">
+
+                    <img 
+                        src="{{ url_for('extracted_file', filename=image) }}" 
+                        alt="Extracted Image"
+                    >
+
+                    <p>{{ image }}</p>
+
+                    <!-- IMAGE METADATA -->
+                    {% if image_metadata[image] %}
+
+                    <div class="image-meta">
+
+                        {% for key, value in image_metadata[image].items() %}
+
+                            {% if key != "__flags__" %}
+
+                            <div class="meta-small">
+
+                                <strong>{{ key }}:</strong> {{ value }}
+
+                            </div>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% endif %}
+
+                    <!-- IMAGE FLAGS -->
+                    {% if image_metadata[image]["__flags__"] %}
+
+                    <div class="flags-box small-flags">
+
+                        <h4>⚠ Image Flags</h4>
+
+                        <ul>
+                            {% for flag in image_metadata[image]["__flags__"] %}
+                                <li>{{ flag }}</li>
+                            {% endfor %}
+                        </ul>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <!-- BUTTONS -->
+        <div class="button-group">
+
+            <a href="/" class="back-btn">
+                Upload Another File
+            </a>
+
+            <a 
+                href="{{ url_for('download_report', filename=report_file) }}"
+                class="report-btn"
+            >
+                Download PDF Report
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

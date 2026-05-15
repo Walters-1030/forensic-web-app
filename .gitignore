@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+uploads/
+extracted_objects/
+reports/
+.env

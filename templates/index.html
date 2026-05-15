@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metadata Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🔍 Digital Forensics Metadata Analyzer</h1>
+
+        <p class="subtitle">
+            Upload and analyze PDF, DOCX, JPG, PNG files for forensic metadata extraction.
+        </p>
+
+        <form 
+            action="/upload" 
+            method="POST" 
+            enctype="multipart/form-data"
+        >
+
+            <div class="upload-box">
+
+                <input 
+                    type="file" 
+                    name="file" 
+                    required
+                >
+
+            </div>
+
+            <button type="submit">
+                Analyze File
+            </button>
+
+        </form>
+
+        <!-- FEATURES -->
+        <div class="features">
+
+            <div class="feature-card">
+                <h3>📄 Metadata Extraction</h3>
+                <p>
+                    Extract author, timestamps, hashes, software info and hidden metadata.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🖼 Image Analysis</h3>
+                <p>
+                    Analyze EXIF data, GPS information and extracted embedded images.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📑 PDF Report</h3>
+                <p>
+                    Generate downloadable forensic analysis reports automatically.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
